@@ -8,7 +8,7 @@ const getStyles = ({state}, isWatching) => {
       display: none;
     }
 
-    .ytThumbnailViewModelImage {
+    .ytThumbnailViewModelImage, #thumbnail img {
       filter: blur(${blurAmount}px) grayscale(${state.greyscale}%) !important;
     }
 
