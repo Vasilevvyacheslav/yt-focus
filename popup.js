@@ -1,4 +1,4 @@
-import { getActiveTabURL } from "./utils.js";
+﻿import { getActiveTabURL } from "./utils.js";
 
 const DEFAULT = {
   onSwitch: false,
