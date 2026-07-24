@@ -46,7 +46,7 @@ body {
   padding-bottom: 16px;
 
   width: 258px;
-  height: 584px;
+  min-height: 584px;
 }
 
 #cover {
@@ -226,7 +226,7 @@ input:checked + .slider:before {
 
 /* Секция защиты паролем */
 #password-section {
-    margin-top: 0;
+    margin-top: 10px;
     padding: 10px;
     background: #121212;
     border-radius: 0;
