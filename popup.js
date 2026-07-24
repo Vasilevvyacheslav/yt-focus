@@ -122,6 +122,117 @@ const loadState = () => {
   });
 }
 
+// ========== ФУНКЦИЯ ЗАЩИТЫ ПАРОЛЕМ ==========
+
+function toggleLock(locked) {
+    const mainContainer = document.getElementById("main");
+    if (locked) {
+        mainContainer.style.pointerEvents = 'none';
+        mainContainer.style.opacity = '0.5';
+        mainContainer.style.filter = 'grayscale(100%)';
+        console.log('🔒 Настройки заблокированы');
+    } else {
+        mainContainer.style.pointerEvents = 'auto';
+        mainContainer.style.opacity = '1';
+        mainContainer.style.filter = 'none';
+        console.log('🔓 Настройки разблокированы');
+    }
+}
+
+function checkPassword() {
+    return new Promise((resolve) => {
+        chrome.storage.local.get(['protectionPassword'], (result) => {
+            if (!result.protectionPassword) {
+                resolve(true);
+                return;
+            }
+            const userInput = prompt('🔒 Введите пароль:');
+            if (userInput === null) {
+                resolve(false);
+                return;
+            }
+            if (userInput === result.protectionPassword) {
+                resolve(true);
+            } else {
+                alert('❌ Неверный пароль!');
+                resolve(false);
+            }
+        });
+    });
+}
+
+function setupPasswordProtection() {
+    const lockBtn = document.getElementById('lock-btn');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const setPasswordBtn = document.getElementById('set-password-btn');
+    const passwordInput = document.getElementById('password-input');
+    const passwordStatus = document.getElementById('password-status');
+    const passwordStatusIcon = document.getElementById('password-status-icon');
+
+    // Загружаем текущее состояние
+    chrome.storage.local.get(['protectionPassword', 'isLocked'], (result) => {
+        if (result.protectionPassword) {
+            passwordStatus.textContent = '✅ Пароль установлен';
+            passwordStatus.style.color = '#28a745';
+            if (passwordStatusIcon) passwordStatusIcon.textContent = '🟢';
+        }
+        if (result.isLocked) {
+            toggleLock(true);
+            lockBtn.style.display = 'none';
+            unlockBtn.style.display = 'block';
+        }
+    });
+
+    // Кнопка блокировки
+    lockBtn.addEventListener('click', async () => {
+        if (await checkPassword()) {
+            toggleLock(true);
+            chrome.storage.local.set({ isLocked: true });
+            lockBtn.style.display = 'none';
+            unlockBtn.style.display = 'block';
+            alert('✅ Настройки заблокированы!');
+        }
+    });
+
+    // Кнопка разблокировки
+    unlockBtn.addEventListener('click', async () => {
+        if (await checkPassword()) {
+            toggleLock(false);
+            chrome.storage.local.set({ isLocked: false });
+            lockBtn.style.display = 'block';
+            unlockBtn.style.display = 'none';
+            alert('✅ Настройки разблокированы!');
+        }
+    });
+
+    // Кнопка установки пароля
+    setPasswordBtn.addEventListener('click', () => {
+        const inputContainer = document.getElementById('password-input-container');
+        inputContainer.style.display = inputContainer.style.display === 'none' ? 'block' : 'none';
+
+        if (inputContainer.style.display === 'block') {
+            const password = passwordInput.value.trim();
+            if (password.length >= 4) {
+                const confirm = prompt('Подтвердите пароль:');
+                if (confirm === password) {
+                    chrome.storage.local.set({ protectionPassword: password }, () => {
+                        alert('✅ Пароль установлен!');
+                        passwordInput.value = '';
+                        inputContainer.style.display = 'none';
+                        passwordStatus.textContent = '✅ Пароль установлен';
+                        passwordStatus.style.color = '#28a745';
+                        if (passwordStatusIcon) passwordStatusIcon.textContent = '🟢';
+                    });
+                } else {
+                    alert('❌ Пароли не совпадают');
+                }
+            } else {
+                alert('⚠️ Пароль должен содержать минимум 4 символа');
+            }
+        }
+    });
+}
+
 document.addEventListener("DOMContentLoaded", async () => {
   // const activeTab = await getActiveTabURL();
   // let pathname = activeTab.pathname.split("/")[1];
@@ -151,6 +262,6 @@ document.addEventListener("DOMContentLoaded", async () => {
   
   loadState();
   addListeners();
-
+  setupPasswordProtection(); // Добавляем защиту паролем
 });
 
