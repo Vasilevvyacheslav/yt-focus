@@ -45,5 +45,40 @@
     <a href="https://yt-focus.org/help" target="-blank" class="links">Help</a>
     <a href="https://github.com/yt-focus/yt-focus" target="-blank" class="github"><img src="assets/github-icon.png" alt="github icon"></a>
   </div>
+
+    <!-- Секция защиты паролем -->
+  <div id="password-section">
+    <div class="password-header">
+      <span class="lock-icon">🔒</span>
+      <h3>Защита настроек</h3>
+    </div>
+
+    <p class="password-description">Заблокируйте настройки, чтобы случайно их не изменить</p>
+
+    <button id="lock-btn" class="btn btn-danger">
+      <span class="btn-icon">🔒</span>
+      Заблокировать настройки
+    </button>
+
+    <button id="unlock-btn" class="btn btn-success" style="display: none;">
+      <span class="btn-icon">🔓</span>
+      Разблокировать настройки
+    </button>
+
+    <button id="set-password-btn" class="btn btn-primary">
+      <span class="btn-icon">⚙️</span>
+      Установить пароль
+    </button>
+
+    <div id="password-input-container" style="display: none;">
+      <input type="password" id="password-input" placeholder="Введите пароль (мин. 4 символа)">
+      <button id="confirm-password-btn" class="btn btn-small btn-success">Подтвердить</button>
+    </div>
+
+    <div id="password-status-container">
+      <span id="password-status-icon">⚪</span>
+      <span id="password-status">Пароль не установлен</span>
+    </div>
+  </div>
   
 </div>
