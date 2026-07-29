@@ -126,15 +126,29 @@ const loadState = () => {
 
 function toggleLock(locked) {
     const mainContainer = document.getElementById("main");
+    const header = document.getElementById("header");
+
     if (locked) {
         mainContainer.style.pointerEvents = 'none';
         mainContainer.style.opacity = '0.5';
         mainContainer.style.filter = 'grayscale(100%)';
-        console.log('🔒 Настройки заблокированы');
+
+        // Также блокируем header (где находится переключатель)
+        header.style.pointerEvents = 'none';
+        header.style.opacity = '0.5';
+        header.style.filter = 'grayscale(100%)';
+
+        console.log(' Настройки заблокированы');
     } else {
         mainContainer.style.pointerEvents = 'auto';
         mainContainer.style.opacity = '1';
         mainContainer.style.filter = 'none';
+
+        // Разблокируем header
+        header.style.pointerEvents = 'auto';
+        header.style.opacity = '1';
+        header.style.filter = 'none';
+
         console.log('🔓 Настройки разблокированы');
     }
 }
