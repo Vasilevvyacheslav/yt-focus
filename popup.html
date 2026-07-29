@@ -6,80 +6,80 @@
 
 
 <div class="container">
-  <div id="header">
-    <a href="https://yt-focus.org" target="_blank">
-      <div id="logo-container">
-        <img id="logo" src="assets/menu-icon.png" alt="YT Focus logo" width="61px" height="41px">
-        <h1 id="title">Focus</h1>
-      </div>
-    </a>
-    
-    <label class="switch">
-      <input id="on-off"type="checkbox" class="menu-item" checked>
-      <span class="slider round"></span>
-    </label>
-  </div>
+    <div id="header">
+        <a href="https://yt-focus.org" target="_blank">
+            <div id="logo-container">
+                <img id="logo" src="assets/menu-icon.png" alt="YT Focus logo" width="61px" height="41px">
+                <h1 id="title">Focus</h1>
+            </div>
+        </a>
 
-  <div id="main">
-    <div id="cover"></div>
-    <option-slider class="menu-item" name="recommendation blur" icon="assets/blur-icon.png"></option-slider>
-    <option-slider class="menu-item" name="thumbnail greyscale" icon="assets/greyscale-icon.png"></option-slider>
-    <option-slider class="menu-item" isMiddle="true" name="video brightness" icon="assets/brightness-icon.png"></option-slider>
-    <option-slider class="menu-item" name="video sepia" icon="assets/sepia-icon.png"></option-slider>
-    
-    <div class="divider"></div>
-
-    <div class="checkbox-container">
-      <option-checkbox class="menu-item" id="focus-page">focus homepage</option-checkbox>
-      <option-checkbox class="menu-item" id="hide-comments">hide comments</option-checkbox>
-      <option-checkbox class="menu-item" id="hide-reqs">hide recommendations</option-checkbox>
-      <option-checkbox class="menu-item" id="hide-shorts">hide shorts</option-checkbox>
-  <option-checkbox class="menu-item" id="shorts-timer">shorts timer</option-checkbox>
-      <option-checkbox class="menu-item" id="lowercase">lowercase titles</option-checkbox>
+        <label class="switch">
+            <input id="on-off" type="checkbox" class="menu-item" checked>
+            <span class="slider round"></span>
+        </label>
     </div>
-  </div>
 
-  <div id="footer">
-    <a href="https://opencollective.com/yt-focus" target="-blank" class="links donate">Donate</a>
-    <a href="https://yt-focus.org/privacy" target="-blank" class="links privacy">Privacy</a>
-    <a href="https://yt-focus.org/help" target="-blank" class="links">Help</a>
-    <a href="https://github.com/yt-focus/yt-focus" target="-blank" class="github"><img src="assets/github-icon.png" alt="github icon"></a>
-  </div>
+    <div id="main">
+        <div id="cover"></div>
+        <option-slider class="menu-item" name="recommendation blur" icon="assets/blur-icon.png"></option-slider>
+        <option-slider class="menu-item" name="thumbnail greyscale" icon="assets/greyscale-icon.png"></option-slider>
+        <option-slider class="menu-item" isMiddle="true" name="video brightness" icon="assets/brightness-icon.png"></option-slider>
+        <option-slider class="menu-item" name="video sepia" icon="assets/sepia-icon.png"></option-slider>
+
+        <div class="divider"></div>
+
+        <div class="checkbox-container">
+            <option-checkbox class="menu-item" id="focus-page">focus homepage</option-checkbox>
+            <option-checkbox class="menu-item" id="hide-comments">hide comments</option-checkbox>
+            <option-checkbox class="menu-item" id="hide-reqs">hide recommendations</option-checkbox>
+            <option-checkbox class="menu-item" id="hide-shorts">hide shorts</option-checkbox>
+            <option-checkbox class="menu-item" id="shorts-timer">shorts timer</option-checkbox>
+            <option-checkbox class="menu-item" id="lowercase">lowercase titles</option-checkbox>
+        </div>
+    </div>
 
     <!-- Секция защиты паролем -->
-  <div id="password-section">
-    <div class="password-header">
-      <span class="lock-icon">🔒</span>
-      <h3>Защита настроек</h3>
+    <div id="password-section">
+        <div class="password-header">
+            <span class="lock-icon">🔒</span>
+            <h3>Защита настроек</h3>
+        </div>
+
+        <p class="password-description">Введите текстовый вызов для разблокировки настроек</p>
+
+        <button id="lock-btn" class="btn btn-danger">
+            <span class="btn-icon">🔒</span>
+            Заблокировать настройки
+        </button>
+
+        <button id="change-challenge-btn" class="btn btn-primary">
+            <span class="btn-icon">✏️</span>
+            Сменить текстовый вызов
+        </button>
+
+        <button id="unlock-btn" class="btn btn-success" style="display: none;">
+            <span class="btn-icon">🔓</span>
+            Разблокировать настройки
+        </button>
+
+        <div id="password-input-container" style="display: none;">
+            <p class="challenge-text" id="challenge-text-display">Не установлен</p>
+            <textarea id="password-input" placeholder="Введите ваш текстовый вызов" rows="4"></textarea>
+            <button id="confirm-password-btn" class="btn btn-small btn-success">Подтвердить</button>
+        </div>
+
+        <div id="password-status-container">
+            <span id="password-status-icon">🟢</span>
+            <span id="password-status">Текстовый вызов: "slava"</span>
+        </div>
     </div>
 
-      <p class="password-description">Введите текстовый вызов для разблокировки настроек</p>
+    <div id="footer">
+        <a href="https://opencollective.com/yt-focus" target="-blank" class="links donate">Donate</a>
+        <a href="https://yt-focus.org/privacy" target="-blank" class="links privacy">Privacy</a>
+        <a href="https://yt-focus.org/help" target="-blank" class="links">Help</a>
+        <a href="https://github.com/yt-focus/yt-focus" target="-blank" class="github"><img src="assets/github-icon.png" alt="github icon"></a>
+    </div>
 
-    <button id="lock-btn" class="btn btn-danger">
-      <span class="btn-icon">🔒</span>
-      Заблокировать настройки
-    </button>
-
-      <button id="change-challenge-btn" class="btn btn-primary">
-          <span class="btn-icon">✏️</span>
-          Сменить текстовый вызов
-      </button>
-
-      <button id="unlock-btn" class="btn btn-success" style="display: none;">
-          <span class="btn-icon">🔓</span>
-          Разблокировать настройки
-      </button>
-
-      <div id="password-input-container" style="display: none;">
-          <p class="challenge-text" id="challenge-text-display">Не установлен</p>
-          <textarea id="password-input" placeholder="Введите ваш текстовый вызов" rows="4"></textarea>
-          <button id="confirm-password-btn" class="btn btn-small btn-success">Подтвердить</button>
-      </div>
-
-    <div id="password-status-container">
-          <span id="password-status-icon">🟢</span>
-          <span id="password-status">Текстовый вызов: "slava"</span>
-      </div>
-  </div>
-  
 </div>
