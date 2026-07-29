@@ -167,7 +167,7 @@ function checkPassword() {
 function setupPasswordProtection() {
     const lockBtn = document.getElementById('lock-btn');
     const unlockBtn = document.getElementById('unlock-btn');
-    const changeChallengeBtn = document.getElementById('change-challenge-btn'); // Новая кнопка
+    const changeChallengeBtn = document.getElementById('change-challenge-btn');
     const passwordInput = document.getElementById('password-input');
     const passwordStatus = document.getElementById('password-status');
     const passwordStatusIcon = document.getElementById('password-status-icon');
@@ -181,22 +181,25 @@ function setupPasswordProtection() {
     chrome.storage.local.get(['challengeText', 'isLocked'], (result) => {
         const challengeText = result.challengeText;
 
+        // Всегда обновляем отображение текстового вызова
+        if (challengeDisplay) {
+            challengeDisplay.textContent = challengeText || 'Не установлен';
+        }
+
         if (result.isLocked) {
             toggleLock(true);
             lockBtn.style.display = 'none';
-            changeChallengeBtn.style.display = 'none'; // Скрываем при блокировке
+            if (changeChallengeBtn) changeChallengeBtn.style.display = 'none';
             unlockBtn.style.display = 'block';
             passwordStatus.textContent = '🔒 Настройки заблокированы';
             passwordStatus.style.color = '#ff4444';
             if (passwordStatusIcon) passwordStatusIcon.textContent = '🔴';
         } else {
             if (challengeText) {
-                if (challengeDisplay) challengeDisplay.textContent = challengeText;
                 passwordStatus.textContent = `🟢 Текстовый вызов: "${challengeText}"`;
                 passwordStatus.style.color = '#28a745';
                 if (passwordStatusIcon) passwordStatusIcon.textContent = '🟢';
             } else {
-                if (challengeDisplay) challengeDisplay.textContent = 'Не установлен';
                 passwordStatus.textContent = '⚪ Текстовый вызов не установлен';
                 passwordStatus.style.color = '#888';
                 if (passwordStatusIcon) passwordStatusIcon.textContent = '⚪';
@@ -205,38 +208,44 @@ function setupPasswordProtection() {
     });
 
     // Кнопка "Сменить вызов" - позволяет изменить без проверки старого
-    changeChallengeBtn.addEventListener('click', () => {
-        const newChallenge = prompt(
-            'Введите новый текстовый вызов:\n(Оставьте пустым и нажмите ОК, чтобы удалить)',
-            ''
-        );
+    if (changeChallengeBtn) {
+        changeChallengeBtn.addEventListener('click', () => {
+            chrome.storage.local.get(['challengeText'], (result) => {
+                const current = result.challengeText || '';
 
-        if (newChallenge !== null) {
-            const trimmed = newChallenge.trim();
+                const newChallenge = prompt(
+                    'Введите текстовый вызов для разблокировки настроек:\n(Оставьте пустым и нажмите ОК, чтобы удалить)',
+                    current
+                );
 
-            if (trimmed.length > 0) {
-                chrome.storage.local.set({ challengeText: trimmed }, () => {
-                    if (challengeDisplay) challengeDisplay.textContent = trimmed;
-                    passwordStatus.textContent = `🟢 Текстовый вызов: "${trimmed}"`;
-                    passwordStatus.style.color = '#28a745';
-                    if (passwordStatusIcon) passwordStatusIcon.textContent = '🟢';
-                    alert(`✅ Текстовый вызов изменён на: "${trimmed}"`);
-                });
-            } else {
-                chrome.storage.local.remove('challengeText', () => {
-                    if (challengeDisplay) challengeDisplay.textContent = 'Не установлен';
-                    passwordStatus.textContent = '⚪ Текстовый вызов не установлен';
-                    passwordStatus.style.color = '#888';
-                    if (passwordStatusIcon) passwordStatusIcon.textContent = '';
-                    alert('✅ Текстовый вызов удалён');
-                });
-            }
-        }
-    });
+                if (newChallenge !== null) {
+                    const trimmed = newChallenge.trim();
+
+                    if (trimmed.length > 0) {
+                        chrome.storage.local.set({ challengeText: trimmed }, () => {
+                            if (challengeDisplay) challengeDisplay.textContent = trimmed;
+                            passwordStatus.textContent = `🟢 Текстовый вызов: "${trimmed}"`;
+                            passwordStatus.style.color = '#28a745';
+                            if (passwordStatusIcon) passwordStatusIcon.textContent = '🟢';
+                            alert(`✅ Текстовый вызов установлен: "${trimmed}"`);
+                        });
+                    } else {
+                        chrome.storage.local.remove('challengeText', () => {
+                            if (challengeDisplay) challengeDisplay.textContent = 'Не установлен';
+                            passwordStatus.textContent = ' Текстовый вызов не установлен';
+                            passwordStatus.style.color = '#888';
+                            if (passwordStatusIcon) passwordStatusIcon.textContent = '⚪';
+                            alert('✅ Текстовый вызов удалён');
+                        });
+                    }
+                }
+            });
+        });
+    }
 
     // Единый обработчик для кнопки "Подтвердить"
     confirmPasswordBtn.addEventListener('click', () => {
-        const userInput = passwordInput.value.trim().toLowerCase();
+        const userInput = passwordInput.value.trim();
 
         chrome.storage.local.get(['challengeText'], (result) => {
             const challengeText = result.challengeText;
@@ -244,63 +253,103 @@ function setupPasswordProtection() {
             // Если вызов не установлен И мы блокируем — устанавливаем его
             if (!challengeText && currentAction === 'lock') {
                 if (userInput.length === 0) {
-                    alert('⚠️ Введите текстовый вызов!');
+                    alert('⚠️ Введите текстовый вызов!\n\nЭто слово нужно будет вводить для разблокировки настроек.');
                     return;
                 }
 
                 // Сохраняем новый вызов И блокируем
                 chrome.storage.local.set({ challengeText: userInput, isLocked: true }, () => {
                     toggleLock(true);
+                    lockBtn.style.display = 'none';
+                    if (changeChallengeBtn) changeChallengeBtn.style.display = 'none';
+                    unlockBtn.style.display = 'block';
+
+                    if (challengeDisplay) challengeDisplay.textContent = userInput;
+                    passwordStatus.textContent = `🔒 Настройки заблокированы`;
+                    passwordStatus.style.color = '#ff4444';
+                    if (passwordStatusIcon) passwordStatusIcon.textContent = '';
+
+                    passwordInput.value = '';
+                    inputContainer.style.display = 'none';
+                    currentAction = null;
+
                     alert(`✅ Текстовый вызов установлен: "${userInput}"\nНастройки заблокированы!`);
                 });
                 return;
             }
 
-            // Если вызов не установлен и мы разблокируем — ошибка
+            // Если вызов не установлен И мы разблокируем — ошибка
             if (!challengeText && currentAction === 'unlock') {
-                alert('️Текстовый вызов не установлен!');
+                alert('⚠️ Текстовый вызов не установлен!');
                 return;
             }
 
-            if (userInput === challengeText.toLowerCase()) {
-                if (currentAction === 'lock') {
-                    toggleLock(true);
-                    chrome.storage.local.set({ isLocked: true });
-                    lockBtn.style.display = 'none';
-                    changeChallengeBtn.style.display = 'none';
-                    unlockBtn.style.display = 'block';
-                    passwordStatus.textContent = ' Настройки заблокированы';
-                    passwordStatus.style.color = '#ff4444';
-                    if (passwordStatusIcon) passwordStatusIcon.textContent = '';
-                    alert('✅ Настройки заблокированы!');
-                } else if (currentAction === 'unlock') {
+            // Проверяем правильность ввода (только для разблокировки)
+            if (currentAction === 'unlock') {
+                if (userInput.toLowerCase() === challengeText.toLowerCase()) {
                     toggleLock(false);
                     chrome.storage.local.set({ isLocked: false });
                     lockBtn.style.display = 'block';
-                    changeChallengeBtn.style.display = 'block';
+                    if (changeChallengeBtn) changeChallengeBtn.style.display = 'block';
                     unlockBtn.style.display = 'none';
                     passwordStatus.textContent = ` Текстовый вызов: "${challengeText}"`;
                     passwordStatus.style.color = '#28a745';
                     if (passwordStatusIcon) passwordStatusIcon.textContent = '🟢';
+
+                    passwordInput.value = '';
+                    inputContainer.style.display = 'none';
+                    currentAction = null;
+
                     alert('✅ Настройки разблокированы!');
+                } else {
+                    alert(`❌ Неверный текстовый вызов!\n\nВведите: "${challengeText}"`);
+                    passwordInput.value = '';
+                    passwordInput.focus();
                 }
+            } else if (currentAction === 'lock') {
+                // Для блокировки просто блокируем (пароль не требуется)
+                toggleLock(true);
+                chrome.storage.local.set({ isLocked: true });
+                lockBtn.style.display = 'none';
+                if (changeChallengeBtn) changeChallengeBtn.style.display = 'none';
+                unlockBtn.style.display = 'block';
+                passwordStatus.textContent = '🔒 Настройки заблокированы';
+                passwordStatus.style.color = '#ff4444';
+                if (passwordStatusIcon) passwordStatusIcon.textContent = '🔴';
 
                 passwordInput.value = '';
                 inputContainer.style.display = 'none';
                 currentAction = null;
-            } else {
-                alert(`❌ Неверный текстовый вызов!\n\nВведите: "${challengeText}"`);
-                passwordInput.value = '';
-                passwordInput.focus();
+
+                alert('✅ Настройки заблокированы!');
             }
         });
     });
 
     // Кнопка блокировки
     lockBtn.addEventListener('click', () => {
-        currentAction = 'lock';
-        inputContainer.style.display = 'block';
-        passwordInput.focus();
+        chrome.storage.local.get(['challengeText'], (result) => {
+            const challengeText = result.challengeText;
+
+            if (!challengeText) {
+                // Первый раз - нужно установить текстовый вызов
+                currentAction = 'lock';
+                inputContainer.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+            } else {
+                // Вызов уже установлен - просто блокируем без пароля
+                toggleLock(true);
+                chrome.storage.local.set({ isLocked: true });
+                lockBtn.style.display = 'none';
+                if (changeChallengeBtn) changeChallengeBtn.style.display = 'none';
+                unlockBtn.style.display = 'block';
+                passwordStatus.textContent = '🔒 Настройки заблокированы';
+                passwordStatus.style.color = '#ff4444';
+                if (passwordStatusIcon) passwordStatusIcon.textContent = '🔴';
+                alert('✅ Настройки заблокированы!');
+            }
+        });
     });
 
     // Кнопка разблокировки
