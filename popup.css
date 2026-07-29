@@ -383,16 +383,40 @@ input:checked + .slider:before {
 
 .challenge-text {
     font-family: 'Courier New', monospace;
-    font-size: 20px;
+    font-size: 18px;
     color: #fff;
     background: #1a1a1a;
     padding: 12px;
     border-radius: 8px;
     margin-bottom: 12px;
-    text-align: center;
-    letter-spacing: 3px;
+    text-align: left;
+    letter-spacing: 1px;
     border: 1px solid #333;
     user-select: none;
+    max-height: 120px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.5;
+}
+
+/* Стили для скроллбара */
+.challenge-text::-webkit-scrollbar {
+    width: 6px;
+}
+
+.challenge-text::-webkit-scrollbar-track {
+    background: #0a0a0a;
+    border-radius: 3px;
+}
+
+.challenge-text::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 3px;
+}
+
+.challenge-text::-webkit-scrollbar-thumb:hover {
+    background: #555;
 }
 
 #password-input {
