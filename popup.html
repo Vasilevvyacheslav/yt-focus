@@ -53,32 +53,33 @@
       <h3>Защита настроек</h3>
     </div>
 
-    <p class="password-description">Заблокируйте настройки, чтобы случайно их не изменить</p>
+      <p class="password-description">Введите текстовый вызов для разблокировки настроек</p>
 
     <button id="lock-btn" class="btn btn-danger">
       <span class="btn-icon">🔒</span>
       Заблокировать настройки
     </button>
 
-    <button id="unlock-btn" class="btn btn-success" style="display: none;">
-      <span class="btn-icon">🔓</span>
-      Разблокировать настройки
-    </button>
+      <button id="change-challenge-btn" class="btn btn-primary">
+          <span class="btn-icon">✏️</span>
+          Сменить текстовый вызов
+      </button>
 
-    <button id="set-password-btn" class="btn btn-primary">
-      <span class="btn-icon">⚙️</span>
-      Установить пароль
-    </button>
+      <button id="unlock-btn" class="btn btn-success" style="display: none;">
+          <span class="btn-icon">🔓</span>
+          Разблокировать настройки
+      </button>
 
     <div id="password-input-container" style="display: none;">
-      <input type="password" id="password-input" placeholder="Введите пароль (мин. 4 символа)">
       <button id="confirm-password-btn" class="btn btn-small btn-success">Подтвердить</button>
-    </div>
+          <p class="challenge-text" id="challenge-text-display">Не установлен</p>
+          <input type="text" id="password-input" placeholder="Введите ваш текстовый вызов">
+      </div>
 
     <div id="password-status-container">
-      <span id="password-status-icon">⚪</span>
-      <span id="password-status">Пароль не установлен</span>
-    </div>
+          <span id="password-status-icon">🟢</span>
+          <span id="password-status">Текстовый вызов: "slava"</span>
+      </div>
   </div>
   
 </div>
