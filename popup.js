@@ -241,8 +241,24 @@ function setupPasswordProtection() {
         chrome.storage.local.get(['challengeText'], (result) => {
             const challengeText = result.challengeText;
 
-            if (!challengeText) {
-                alert('⚠️ Сначала установите текстовый вызов!');
+            // Если вызов не установлен И мы блокируем — устанавливаем его
+            if (!challengeText && currentAction === 'lock') {
+                if (userInput.length === 0) {
+                    alert('⚠️ Введите текстовый вызов!');
+                    return;
+                }
+
+                // Сохраняем новый вызов И блокируем
+                chrome.storage.local.set({ challengeText: userInput, isLocked: true }, () => {
+                    toggleLock(true);
+                    alert(`✅ Текстовый вызов установлен: "${userInput}"\nНастройки заблокированы!`);
+                });
+                return;
+            }
+
+            // Если вызов не установлен и мы разблокируем — ошибка
+            if (!challengeText && currentAction === 'unlock') {
+                alert('️Текстовый вызов не установлен!');
                 return;
             }
 
