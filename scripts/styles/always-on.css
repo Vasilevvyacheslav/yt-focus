@@ -1,0 +1,24 @@
+/* Пункт "Главная" в боковой панели (обычной и свёрнутой) */
+ytd-guide-entry-renderer:has(a[href="/"]),
+ytd-mini-guide-entry-renderer:has(a[href="/"]) {
+    display: none !important;
+}
+
+/* Пункт Shorts в боковой панели */
+ytd-guide-entry-renderer:has(a[href="/shorts"]),
+ytd-mini-guide-entry-renderer:has(a[href="/shorts"]) {
+    display: none !important;
+}
+
+/* Секция "Ещё" (YouTube Music, Детям, Фильмы и т.д.) */
+ytd-guide-section-renderer:has(a[href*="music.youtube.com"]) {
+    display: none !important;
+}
+
+/* Полки Shorts в лентах (включая новые компоненты YouTube) */
+ytd-rich-shelf-renderer[is-shorts],
+ytd-rich-shelf-renderer:has(a[href^="/shorts"]),
+ytd-reel-shelf-renderer,
+grid-shelf-view-model:has(a[href^="/shorts"]) {
+    display: none !important;
+}

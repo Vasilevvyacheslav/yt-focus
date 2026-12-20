@@ -1,3 +1,17 @@
+// Редирект с главной и Shorts на подписки
+const redirectToSubscriptions = () => {
+    if (location.pathname === "/" || location.pathname.startsWith("/shorts")) {
+        location.replace("https://www.youtube.com/feed/subscriptions");
+    }
+};
+
+redirectToSubscriptions();
+
+// YouTube — SPA: переходы внутри сайта происходят без перезагрузки,
+// поэтому ловим ещё и внутренние навигации (клик по логотипу, кнопка "Главная")
+document.addEventListener("yt-navigate-start", redirectToSubscriptions);
+document.addEventListener("yt-navigate-finish", redirectToSubscriptions);
+
 (() => {
 
   document.addEventListener('yt-page-type-changed', () => {

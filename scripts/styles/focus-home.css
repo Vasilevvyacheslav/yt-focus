@@ -1,6 +1,5 @@
-#contents.style-scope.ytd-rich-grid-renderer,
-.style-scope.ytd-two-column-browse-results-renderer,
-#items.style-scope.ytd-mini-guide-renderer{
+﻿#contents.style-scope.ytd-rich-grid-renderer,
+.style-scope.ytd-two-column-browse-results-renderer{
     display: none;
 }
 
